@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel de gerenciamento e acompanhamento de entregas do Industrial Control Tower.">
+  <title>Entregas | Industrial Control Tower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">IC</span><span>industrial<span class="brand-light">control</span></span></a>
+    <div class="side-label">OPERAÇÃO</div>
+    <a class="nav-item" href="#overview"><span>▦</span> Visão geral</a>
+    <a class="nav-item" href="#deliveries"><span>▤</span> Entregas <b id="navCount">0</b></a>
+    <div class="side-bottom"><div class="avatar">RL</div><div><strong>Área operacional</strong><small>Gerenciamento</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="crumb">Operação /</span> <strong>Entregas</strong></div><div class="top-right"><span class="live-dot"></span> Ambiente de demonstração <span class="top-avatar">RL</span></div></header>
+    <section class="page-head" id="overview">
+      <div><p class="eyebrow">LOGÍSTICA</p><h1>Gerenciamento de entregas</h1><p class="subtitle">Acompanhe pedidos, prazos e o andamento das entregas.</p></div>
+      <button class="primary-btn" id="newDelivery">＋ Nova entrega</button>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-top"><span>Total de entregas</span><span class="stat-icon">▤</span></div><strong id="totalStat">0</strong><small>Registros cadastrados</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pendentes</span><span class="stat-icon amber">◷</span></div><strong id="pendingStat">0</strong><small>Aguardando preparação</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Em transporte</span><span class="stat-icon blue">↗</span></div><strong id="transitStat">0</strong><small>Saíram para entrega</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Entregues</span><span class="stat-icon green">✓</span></div><strong id="doneStat">0</strong><small>Concluídas</small></article>
+    </section>
+    <section class="panel" id="deliveries">
+      <div class="panel-heading"><div><h2>Entregas cadastradas</h2><p>Consulte e atualize as informações dos pedidos.</p></div><span class="record-count" id="recordCount">0 registros</span></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por pedido, cliente ou destino..."></label><select id="statusFilter" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Pendente</option><option>Em preparação</option><option>Em transporte</option><option>Entregue</option><option>Atrasada</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>PEDIDO</th><th>CLIENTE</th><th>DESTINO</th><th>PREVISÃO</th><th>STATUS</th><th></th></tr></thead><tbody id="deliveryRows"></tbody></table><div class="empty-state" id="emptyState" hidden><div>▤</div><strong>Nenhuma entrega encontrada</strong><p>Tente alterar a busca ou cadastre uma nova entrega.</p></div></div>
+    </section>
+    <footer>Industrial Control Tower <span>•</span> Módulo de gerenciamento de entregas</footer>
+  </main>
+  <dialog id="deliveryDialog">
+    <form id="deliveryForm">
+      <div class="modal-head"><div><p class="eyebrow">REGISTRO DE LOGÍSTICA</p><h2 id="modalTitle">Nova entrega</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" id="deliveryId">
+      <div class="form-grid">
+        <label>Número do pedido<input id="orderNumber" required placeholder="Ex.: PED-1024"></label>
+        <label>Cliente<input id="customer" required placeholder="Nome do cliente"></label>
+        <label class="full">Endereço de entrega<input id="destination" required placeholder="Rua, número, cidade - UF"></label>
+        <label>Data prevista<input id="expectedDate" type="date" required></label>
+        <label>Status<select id="deliveryStatus"><option>Pendente</option><option>Em preparação</option><option>Em transporte</option><option>Entregue</option></select></label>
+        <label class="full">Observações<textarea id="notes" rows="3" placeholder="Informações adicionais (opcional)"></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancelar</button><button class="primary-btn" type="submit">Salvar entrega</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
