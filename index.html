@@ -33,7 +33,7 @@
     <section class="panel" id="deliveries">
       <div class="panel-heading"><div><h2>Entregas cadastradas</h2><p>Consulte e atualize as informações dos pedidos.</p></div><span class="record-count" id="recordCount">0 registros</span></div>
       <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por pedido, cliente ou destino..."></label><select id="statusFilter" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Pendente</option><option>Em preparação</option><option>Em transporte</option><option>Entregue</option><option>Atrasada</option></select></div>
-      <div class="table-wrap"><table><thead><tr><th>PEDIDO</th><th>CLIENTE</th><th>DESTINO</th><th>PREVISÃO</th><th>STATUS</th><th></th></tr></thead><tbody id="deliveryRows"></tbody></table><div class="empty-state" id="emptyState" hidden><div>▤</div><strong>Nenhuma entrega encontrada</strong><p>Tente alterar a busca ou cadastre uma nova entrega.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>PEDIDO</th><th>CLIENTE</th><th>DESTINO</th><th>DATA PREVISTA</th><th>DATA REALIZADA</th><th>STATUS</th><th></th></tr></thead><tbody id="deliveryRows"></tbody></table><div class="empty-state" id="emptyState" hidden><div>▤</div><strong>Nenhuma entrega encontrada</strong><p>Tente alterar a busca ou cadastre uma nova entrega.</p></div></div>
     </section>
     <footer>Industrial Control Tower <span>•</span> Módulo de gerenciamento de entregas</footer>
   </main>
@@ -46,6 +46,7 @@
         <label>Cliente<input id="customer" required placeholder="Nome do cliente"></label>
         <label class="full">Endereço de entrega<input id="destination" required placeholder="Rua, número, cidade - UF"></label>
         <label>Data prevista<input id="expectedDate" type="date" required></label>
+        <label>Data realizada<input id="actualDate" type="date"></label>
         <label>Status<select id="deliveryStatus"><option>Pendente</option><option>Em preparação</option><option>Em transporte</option><option>Entregue</option></select></label>
         <label class="full">Observações<textarea id="notes" rows="3" placeholder="Informações adicionais (opcional)"></textarea></label>
       </div>
